@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculadora de Argumento Final do Vestibular UnB - Simule suas notas do PAS/UnB">
+  <title>Vest UnB — Calculadora de Argumento Final</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <h1 class="logo">Vest<span class="logo-accent">UnB</span></h1>
+      <p class="subtitle">Calculadora de Argumento Final</p>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar">
+      <div class="progress-step active" data-step="1">
+        <div class="step-circle">1</div>
+        <span class="step-label">Ano & Curso</span>
+      </div>
+      <div class="progress-line"></div>
+      <div class="progress-step" data-step="2">
+        <div class="step-circle">2</div>
+        <span class="step-label">Notas</span>
+      </div>
+      <div class="progress-line"></div>
+      <div class="progress-step" data-step="3">
+        <div class="step-circle">3</div>
+        <span class="step-label">Resultado</span>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="steps-container" id="stepsContainer">
+
+      <!-- ========== STEP 1: Ano & Curso ========== -->
+      <section class="step active" id="step-1">
+        <div class="step-header">
+          <h2>Selecione o ano da prova</h2>
+          <p class="step-description">Escolha o ano do vestibular para usar a média e desvio padrão corretos.</p>
+        </div>
+
+        <div class="year-grid" id="yearGrid">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="step-header" style="margin-top: 2rem;">
+          <h2>Tipo de curso</h2>
+          <p class="step-description">Humanas e Exatas possuem pesos diferentes para cada parte da prova.</p>
+        </div>
+
+        <div class="course-selector" id="courseSelector">
+          <button class="option-card" data-curso="humanas" id="btn-humanas">
+            <span class="option-icon">📚</span>
+            <span class="option-title">Humanas</span>
+            <span class="option-detail">P1×2 · P2×6 · P3×5</span>
+          </button>
+          <button class="option-card" data-curso="exatas" id="btn-exatas">
+            <span class="option-icon">🧮</span>
+            <span class="option-title">Exatas</span>
+            <span class="option-detail">P1×1 · P2×4 · P3×8</span>
+          </button>
+        </div>
+
+        <div class="step-actions">
+          <button class="btn btn-primary" id="btnToStep2" disabled>
+            Continuar
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========== STEP 2: Notas ========== -->
+      <section class="step" id="step-2">
+        <div class="step-header">
+          <h2>Insira suas notas</h2>
+          <p class="step-description">Preencha os acertos e erros de cada parte da prova.</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="part-tabs" id="partTabs">
+          <button class="tab active" data-tab="p1">Parte 1 — Inglês</button>
+          <button class="tab" data-tab="p2">Parte 2 — Humanas</button>
+          <button class="tab" data-tab="p3">Parte 3 — Exatas</button>
+          <button class="tab" data-tab="redacao">Redação</button>
+        </div>
+
+        <!-- P1 -->
+        <div class="tab-panel active" id="panel-p1">
+          <div class="input-grid">
+            <div class="input-group">
+              <label for="acertos_a_p1">Tipo A — Certas</label>
+              <input type="number" id="acertos_a_p1" min="0" value="0" class="score-input">
+            </div>
+            <div class="input-group">
+              <label for="erros_a_p1">Tipo A — Erradas</label>
+              <input type="number" id="erros_a_p1" min="0" value="0" class="score-input">
+            </div>
+            <div class="input-group">
+              <label for="acertos_c_p1">Tipo C — Certas</label>
+              <input type="number" id="acertos_c_p1" min="0" value="0" class="score-input">
+            </div>
+            <div class="input-group">
+              <label for="erros_c_p1">Tipo C — Erradas</label>
+              <input type="number" id="erros_c_p1" min="0" value="0" class="score-input">
+            </div>
+          </div>
+        </div>
+
+        <!-- P2 -->
+        <div class="tab-panel" id="panel-p2">
+          <div class="input-grid">
+            <div class="input-group">
+              <label for="acertos_a_p2">Tipo A — Certas</label>
+              <input type="number" id="acertos_a_p2" min="0" value="0" class="score-input">
+            </div>
+            <div class="input-group">
+              <label for="erros_a_p2">Tipo A — Erradas</label>
+              <input type="number" id="erros_a_p2" min="0" value="0" class="score-input">
+            </div>
+            <div class="input-group">
+              <label for="acertos_c_p2">Tipo C — Certas</label>
+              <input type="number" id="acertos_c_p2" min="0" value="0" class="score-input">
+            </div>
+            <div class="input-group">
+              <label for="erros_c_p2">Tipo C — Erradas</label>
+              <input type="number" id="erros_c_p2" min="0" value="0" class="score-input">
+            </div>
+            <div class="input-group full-width">
+              <label for="tipo_d_p2">Tipo D — Nota estimada</label>
+              <input type="number" id="tipo_d_p2" min="0" step="0.1" value="0" class="score-input">
+            </div>
+          </div>
+        </div>
+
+        <!-- P3 -->
+        <div class="tab-panel" id="panel-p3">
+          <div class="input-grid">
+            <div class="input-group">
+              <label for="acertos_a_p3">Tipo A — Certas</label>
+              <input type="number" id="acertos_a_p3" min="0" value="0" class="score-input">
+            </div>
+            <div class="input-group">
+              <label for="erros_a_p3">Tipo A — Erradas</label>
+              <input type="number" id="erros_a_p3" min="0" value="0" class="score-input">
+            </div>
+            <div class="input-group">
+              <label for="acertos_b_p3">Tipo B — Certas</label>
+              <input type="number" id="acertos_b_p3" min="0" value="0" class="score-input">
+            </div>
+            <div class="input-group">
+              <label for="acertos_c_p3">Tipo C — Certas</label>
+              <input type="number" id="acertos_c_p3" min="0" value="0" class="score-input">
+            </div>
+            <div class="input-group">
+              <label for="erros_c_p3">Tipo C — Erradas</label>
+              <input type="number" id="erros_c_p3" min="0" value="0" class="score-input">
+            </div>
+            <div class="input-group">
+              <label for="tipo_d_p3">Tipo D — Nota estimada</label>
+              <input type="number" id="tipo_d_p3" min="0" step="0.1" value="0" class="score-input">
+            </div>
+          </div>
+        </div>
+
+        <!-- Redação -->
+        <div class="tab-panel" id="panel-redacao">
+          <div class="input-grid">
+            <div class="input-group full-width">
+              <label for="nota_redacao">Nota da Redação</label>
+              <input type="number" id="nota_redacao" min="0" max="10" step="0.01" value="0" class="score-input score-input--large">
+            </div>
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <button class="btn btn-ghost" id="btnBackToStep1">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            Voltar
+          </button>
+          <button class="btn btn-primary" id="btnCalculate">
+            Calcular
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========== STEP 3: Resultado ========== -->
+      <section class="step" id="step-3">
+        <div class="step-header">
+          <h2>Resultado</h2>
+          <p class="step-description">Seus escores brutos e argumento final calculados.</p>
+        </div>
+
+        <div class="results-grid">
+          <div class="result-card">
+            <span class="result-label">Escore Bruto — P1</span>
+            <span class="result-value" id="result-p1">—</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Escore Bruto — P2</span>
+            <span class="result-value" id="result-p2">—</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Escore Bruto — P3</span>
+            <span class="result-value" id="result-p3">—</span>
+          </div>
+          <div class="result-card result-card--highlight">
+            <span class="result-label">Argumento Final</span>
+            <span class="result-value result-value--large" id="result-af">—</span>
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <button class="btn btn-ghost" id="btnBackToStep2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            Editar Notas
+          </button>
+          <button class="btn btn-primary" id="btnReset">
+            Nova Simulação
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      <p>Vest<span class="logo-accent">UnB</span> · Feito para vestibulandes da UnB</p>
+    </footer>
+
+  </div>
+
+  <script src="calculos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
